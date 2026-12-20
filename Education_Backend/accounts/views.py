@@ -8,6 +8,7 @@ from django.db import transaction
 from .models import PasswordResetOTP, UserProfile
 from .models import Student
 from .serializers import StudentSerializer
+
 # from .models import PasswordResetOTP
 
 # from django.contrib.auth.models import User
@@ -29,6 +30,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import api_view, permission_classes
+
 
 
 # ---------------- REGISTER ----------------

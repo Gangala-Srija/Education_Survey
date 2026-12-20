@@ -19,61 +19,50 @@ export default function StudentForm() {
         });
     };
 
-    // const handleSubmit = (e) => {
-    //     e.preventDefault();
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-    //     console.log(student);
+        try {
+            const token = localStorage.getItem('access');
 
-    //     alert("Student details submitted successfully!");
+            if (!token) {
+                alert('Please login first. Authentication token not found.');
+                return;
+            }
 
-    //     setStudent({
-    //         studentname: '',
-    //         fathername: '',
-    //         address: '',
-    //         contactnumber: '',
-    //         schoolname: '',
-    //         presentclass: ''
-    //     });
-    // };
-
-const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-        const token = localStorage.getItem('access');
-
-        const response = await fetch('/api/students/', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify(student)
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            alert('Student details saved successfully!');
-
-            setStudent({
-                studentname: '',
-                fathername: '',
-                address: '',
-                contactnumber: '',
-                schoolname: '',
-                presentclass: ''
+            const response = await fetch('/api/students/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(student)  // Corrected: student, not formData
             });
-        } else {
-            alert(JSON.stringify(data));
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert('Student details submitted successfully!');
+
+                setStudent({
+                    studentname: '',
+                    fathername: '',
+                    address: '',
+                    contactnumber: '',
+                    schoolname: '',
+                    presentclass: ''
+                });
+
+            } else {
+                console.error('Backend error:', data);
+                alert(data.detail || JSON.stringify(data));
+            }
+
+        } catch (error) {
+            console.error('Student submission error:', error);
+            alert('Unable to connect to server. Check the browser console.');
         }
-
-    } catch (error) {
-        console.error(error);
-        alert('Unable to connect to server');
-    }
-};
-
+    };
 
     return (
         <div className="container mt-5">
@@ -142,7 +131,7 @@ const handleSubmit = async (e) => {
                                         required
                                     />
                                 </div>
-                                 <div className="mb-3">
+                                <div className="mb-3">
                                     {/* <label className="form-label">Address</label> */}
                                     <textarea
                                         name="address"

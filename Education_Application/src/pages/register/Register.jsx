@@ -88,6 +88,7 @@ const handleSignup = async (e) => {
                 password: '',
                 confirmPassword: ''
             });
+            navigate('/'); // Navigate to login page after successful registration
 
             // setTimeout(() => navigate('/'), 1500);
 

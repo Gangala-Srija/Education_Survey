@@ -1,0 +1,49 @@
+
+.form_container{
+    width:500px;
+    padding: 10px;
+    /* background-color: brown; */
+    margin: 50px 300px;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.25);
+
+    /* Center content */
+    box-sizing: border-box;
+}.btn:hover {
+    background-color: rgb(43, 119, 226);
+    color: white;
+}
+.btn{
+    padding: 2px;
+    width: 30%;
+    border-radius: 5%;
+    background-color: rgb(43, 119, 226);
+    color: aliceblue;
+}
+.a{
+    padding-left:8px;
+    text-decoration: none;
+}
+input{
+    width:70%;
+}
+
+.error-space {
+    min-height: 25px;
+    display: flex;
+    align-items: center;
+}
+
+.register_error {
+    color: red;
+    font-size: 18px;
+    margin: 0;
+    padding-left: 90px;
+}
+label{
+    padding-right: 20px;
+}
+.icon{
+    position: relative;
+    right:30px;
+}
+

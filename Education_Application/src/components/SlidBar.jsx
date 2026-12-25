@@ -27,7 +27,7 @@ export default function SlidBar() {
 
           <div className="carousel-item">
             <img
-              src="https://bvkgroup.org/images/about/Punganuru.jpeg"
+              src="https://d3bat55ebwjhsf.cloudfront.net/schools/cover/user_root_user%40ezy.com/b.jpg"
               className="d-block w-100 rounded-5"
               alt="Slide 2"
               style={{ height: '470px', objectFit: 'cover' }}

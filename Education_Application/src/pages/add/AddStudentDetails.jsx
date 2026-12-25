@@ -1,15 +1,4 @@
-// import React from 'react'
-// import Navigation from '../../components/Navigation'
-// import StudentForm from '../../components/StudentForm'
 
-// export default function AddStudentDetails() {
-//   return (
-//     <div>
-//       <Navigation/>
-//       <StudentForm/>
-//     </div>
-//   )
-// }
 import React from 'react';
 import Navigation from '../../components/Navigation';
 import StudentForm from '../../components/StudentForm';

@@ -29,19 +29,19 @@ export default function Navigation({ dashboardPath }) {
           </li>
 
           <li className="nav-item">
-            <Link className="nav-link px-3 text-white" to="/edit">
+            <Link className="nav-link px-3 text-white" to="/edit-student-details" state={{ dashboardPath: dashboardPath }}>
               Edit
             </Link>
           </li>
 
           <li className="nav-item">
-            <Link className="nav-link px-3 text-white" to="/delete">
+            <Link className="nav-link px-3 text-white" to="/delete-student-details" state={{ dashboardPath: dashboardPath }}>
               Delete
             </Link>
           </li>
 
           <li className="nav-item">
-            <Link className="nav-link px-3 text-white" to="/view">
+            <Link className="nav-link px-3 text-white" to="/view-student-details" state={{ dashboardPath: dashboardPath }}>
               View
             </Link>
           </li>

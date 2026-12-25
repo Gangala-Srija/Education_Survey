@@ -8,13 +8,8 @@ from django.db import transaction
 from .models import PasswordResetOTP, UserProfile
 from .models import Student
 from .serializers import StudentSerializer
-
-# from .models import PasswordResetOTP
-
-# from django.contrib.auth.models import User
-# from .models import UserProfile
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
-
+from django.shortcuts import get_object_or_404
 import secrets
 from datetime import timedelta
 
@@ -370,8 +365,6 @@ def reset_password(request):
         {'message': 'Password reset successful!'},
         status=status.HTTP_200_OK
     )
-# ----student api view----------------
-
 @api_view(['POST', 'GET'])
 @permission_classes([IsAuthenticated])
 def student_list(request):
@@ -398,12 +391,70 @@ def student_list(request):
 
     if request.method == 'GET':
 
-        if request.user.is_staff or request.user.is_superuser:
+        # Admin can view all students
+        if request.user.profile.role == 'admin':
             students = Student.objects.all()
+
+        # Teacher can view only their own students
         else:
-            students = Student.objects.filter(teacher=request.user)
+            students = Student.objects.filter(
+                teacher=request.user
+            )
 
         serializer = StudentSerializer(students, many=True)
 
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )
+
+# ---------------- EDIT AND DELETE STUDENT ----------------
+
+@api_view(['GET', 'PUT', 'PATCH', 'DELETE'])
+@permission_classes([IsAuthenticated])
+def student_detail(request, pk):
+
+    # Check logged-in user's role
+    if request.user.profile.role == 'admin':
+        students = Student.objects.all()
+    else:
+        students = Student.objects.filter(teacher=request.user)
+
+    # Find student within authorized records
+    student = get_object_or_404(students, id=pk)
+
+    # GET student details
+    if request.method == 'GET':
+        serializer = StudentSerializer(student)
         return Response(serializer.data)
 
+    # EDIT student details
+    elif request.method in ['PUT', 'PATCH']:
+
+        serializer = StudentSerializer(
+            student,
+            data=request.data,
+            partial=(request.method == 'PATCH')
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+
+            return Response({
+                'message': 'Student details updated successfully!',
+                'data': serializer.data
+            })
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # DELETE student details
+    elif request.method == 'DELETE':
+
+        student.delete()
+
+        return Response({
+            'message': 'Student deleted successfully!'
+        }, status=status.HTTP_200_OK)

@@ -1,6 +1,7 @@
 
 from django.urls import path
 from . import views
+from rest_framework_simplejwt.views import TokenRefreshView
 
 urlpatterns = [
 
@@ -14,5 +15,7 @@ urlpatterns = [
 
     path('reset-password/', views.reset_password, name='reset_password'),
     path('students/', views.student_list, name='student_list'),
+    path( 'students/<int:pk>/', views.student_detail,name='student_detail'),  
+   path('token/refresh/',TokenRefreshView.as_view(),name='token_refresh'),
 
 ]
